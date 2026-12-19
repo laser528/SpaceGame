@@ -1,8 +1,11 @@
 #pragma once
 #include "gfc_input.h"
+#include "gfc_audio.h"
+
 #include "gf3d_vgraphics.h"
 #include "L_Entity.h"
 #include "L_gameTime.h"
+
 
 
 

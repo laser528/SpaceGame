@@ -1,6 +1,6 @@
 {
   "Music": {
-    "sound": "soundza-jump-15.wav",
+    "sound": "sound/soundEffects/soundza-jump-15.wav",
     "Credit": "https://soundza.com/sound/jump-15"
   }
 }

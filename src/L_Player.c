@@ -9,6 +9,10 @@ Entity* getPlayer() {
 
 GFC_Vector3D gameWorldExtents = {500};
 
+#define JUMP_1 0
+#define JUMP_2 1
+GFC_Sound* playerSoundEffects[5] = { NULL };
+
 
 void camera_Update(Entity* self) {
 	GFC_Matrix4* view = gf3d_vgraphics_get_view_matrix();
@@ -128,8 +132,12 @@ void player_Actions(Entity* self) {
 	movement = gfc_vector3d(0, 0, 0);
 	if (gfc_input_key_down("SPACE")) {
 		if (selfData->jumping < 2 && (time - selfData->JumpStartTime) > 250) {
+			if (selfData->jumping >= 0 && playerSoundEffects[selfData->jumping] != NULL) {
+				gfc_sound_play(playerSoundEffects[selfData->jumping], 0, 1, -1);
+			}
 			selfData->jumping += 1;
 			selfData->JumpStartTime = SDL_GetTicks();
+			
 		}
 	}
 	if (time - selfData->JumpStartTime < 500) {
@@ -274,6 +282,21 @@ int player_think(Entity* self) {
 
 
 
+
+void freePlayerSoundEffects() {
+	for (int i = 0; i < 5; i++) {
+		if (playerSoundEffects[i] != NULL) {
+			gfc_sound_free(playerSoundEffects[i]);
+		}
+	}
+}
+void loadPlayerSoundEffects() {
+	// Make this based on json
+	freePlayerSoundEffects();
+	playerSoundEffects[JUMP_1] = gfc_sound_load("sound/soundEffects/soundza-jump-15.wav", 1, 4);
+	playerSoundEffects[JUMP_2] = gfc_sound_load("sound/soundEffects/soundza-electric-power-up.wav", 1, 4);
+}
+
 Entity* Player_load_from_file(const char* filename) {
 	Entity* player = Entity_load_from_file(filename);
 
@@ -297,6 +320,10 @@ Entity* Player_load_from_file(const char* filename) {
 	player->Attacked = NULL;
 	player->team = 1;
 	Player = player;
+	
 
+	loadPlayerSoundEffects();
+	atexit(freePlayerSoundEffects);
 	return player;
 }
+
