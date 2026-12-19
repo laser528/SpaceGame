@@ -71,7 +71,7 @@ GFC_Vector3D Player_Gravity(Entity* self) {
 	if (self->gravityPoint == NULL) return gfc_vector3d(0, 0, 1);
 
 	int time = SDL_GetTicks();
-	
+
 	GFC_Vector3D gravity = gfc_vector3d_subbed(*self->gravityPoint, self->translation);
 	GFC_Vector3D up = gfc_vector3d_subbed(self->translation, *self->gravityPoint);
 	
@@ -92,7 +92,6 @@ GFC_Vector3D Player_Gravity(Entity* self) {
 	gfc_vector3d_add(self->translation, self->translation, movement);
 
 	if (check_collision(self)) {
-
 		movement = gfc_vector3d(0,0,0);
 		gfc_vector3d_scale(movement, up, self->radius+0.15f);
 		gfc_vector3d_add(movement, self->lastCollisionPoint, movement);
@@ -105,7 +104,7 @@ GFC_Vector3D Player_Gravity(Entity* self) {
 			selfData->dashing = 0;
 		}
 	}
-
+	
 	return up;
 }
 
@@ -214,10 +213,9 @@ int player_think(Entity* self) {
 	GFC_Vector4D originalQuterion = self->quaternion;
 
 	gfc_matrix4_from_vectors_q(self->view, self->translation, self->quaternion, self->scale);
-
 	GFC_Vector3D planetUp = Player_Gravity(self);
 
-	
+
 
 	player_Actions(self);
 	
@@ -276,7 +274,7 @@ int player_think(Entity* self) {
 
 		return 1;
 	}
-	
+
 	return 1;
 }
 
@@ -298,6 +296,7 @@ void loadPlayerSoundEffects() {
 }
 
 Entity* Player_load_from_file(const char* filename) {
+	slog("file: %s", filename);
 	Entity* player = Entity_load_from_file(filename);
 
 	player->data = gfc_allocate_array(sizeof(PlayerData), 1);

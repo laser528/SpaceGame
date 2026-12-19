@@ -23,6 +23,7 @@ typedef struct
 
 Entity* Structure_load_from_file(const char* filename, float scale, float gravityScale);
 Entity* Structure_Interaction_load_from_file(const char* filename, float scale, float gravityScale, int interaction);
+Entity* Structure_load_from_file_2(const char* filename, float scale, float gravityScale, int interaction, int collision);
 
 
 //int player_think(Entity* self);

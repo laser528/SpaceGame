@@ -1,6 +1,11 @@
 #pragma once
 #include "L_Enemy.h"
 
+#define L_RED 0
+#define L_GREEN 1
+#define L_BLUE 2
+#define L_ALPHA 3
+
 GFC_Vector3D Enemy_Gravity(Entity* self) {
 	GFC_Vector3D originalTranslation = self->translation;
 	GFC_Vector3D originalScale = self->scale;
@@ -9,7 +14,7 @@ GFC_Vector3D Enemy_Gravity(Entity* self) {
 	GFC_Vector3D movement;
 
 	if (self->gravityPoint == NULL) return gfc_vector3d(0, 0, 1);
-
+	
 	int time = SDL_GetTicks();
 
 	GFC_Vector3D gravity = gfc_vector3d_subbed(*self->gravityPoint, self->translation);
@@ -52,7 +57,7 @@ int enemy_think(Entity* self) {
 
 
 	Entity* target = selfData->enemyTarget;
-	if (!target) return;
+	if (!target) { selfData->enemyTarget = getPlayer(); return; }
 
 	Entity_look_at(self, target);
 
@@ -72,7 +77,7 @@ int enemy_think(Entity* self) {
 		return 0;
 	}
 
-
+	
 	return 1;
 }
 
@@ -136,8 +141,8 @@ int enemy_fly_Wheel_think(Entity* self) {
 	int time = SDL_GetTicks();
 
 	Entity* target = selfData->enemyTarget;
-	if (!target) return;
-
+	if (!target) { selfData->enemyTarget = getPlayer(); return; }
+	
 	Entity_look_at(self, target);
 
 	gfc_matrix4_from_vectors_q(self->view, self->translation, self->quaternion, self->scale);
@@ -268,7 +273,8 @@ int enemy_soar_wheel_think(Entity* self) {
 
 
 	Entity* target = selfData->enemyTarget;
-	if (!target) return;
+	if (!target) { selfData->enemyTarget = getPlayer(); return; }
+	
 
 	Entity_look_at(self, target);
 
@@ -309,7 +315,7 @@ int enemy_shock_Wheel_think(Entity* self) {
 	int time = SDL_GetTicks();
 
 	Entity* target = selfData->enemyTarget;
-	if (!target) return;
+	if (!target) { selfData->enemyTarget = getPlayer(); return; }
 
 	Entity_look_at(self, target);
 
@@ -454,5 +460,77 @@ Entity* Enemy_Shockwheel_load_from_file(const char* filename) {
 	player->Collision = NULL;
 	player->free = Enemy_free;
 	player->team = 2;
+	return player;
+}
+
+Entity* Enemy_load_from_file(const char* filename) {
+	SJson* json = sj_load(filename);
+	SJson* Enemy = sj_object_get_value(json, "Enemy");
+	if (!json || !Enemy) {
+		slog("cant find json from file: %s", filename);
+		return NULL;
+	}
+	/*slog("YEHhwh %s", sj_object_get_string(Enemy, "Model"));*/
+	Entity* player = Entity_load_from_file(sj_object_get_string(Enemy, "Model"));
+
+	player->data = gfc_allocate_array(sizeof(EnemyData), 1);
+	EnemyData* pData = (EnemyData*)player->data;
+	if (!pData) {
+		return NULL;
+	}
+
+	sj_get_integer_value(sj_object_get_value(Enemy, "Health"), &pData->health);
+	sj_get_float_value(sj_object_get_value(Enemy, "Speed"), &pData->speed);
+
+	pData->enemyTarget = getPlayer();
+
+	sj_get_float_value(sj_object_get_value(Enemy, "Radius"), &player->radius);
+
+	SJson* color = sj_object_get_value(Enemy, "Color");
+	sj_get_float_value(sj_array_get_nth(color, L_RED), &player->colorMod.r);
+	sj_get_float_value(sj_array_get_nth(color, L_GREEN), &player->colorMod.g);
+	sj_get_float_value(sj_array_get_nth(color, L_BLUE), &player->colorMod.b);
+	sj_get_float_value(sj_array_get_nth(color, L_ALPHA), &player->colorMod.a);
+	player->colorMod.ct = CT_RGBAf;
+
+	player->Collision = NULL;
+	player->free = Enemy_free;
+	player->team = 2;
+
+	player->Update = enemy_update;
+	
+	int thinkIter;
+	sj_get_integer_value(sj_object_get_value(Enemy, "Think"), &thinkIter);
+	slog("Think Iter: %i", thinkIter);
+	switch (thinkIter) {
+	case 1:
+		player->Think = enemy_think;
+		player->Attacked = enemy_Attacked;
+		
+		break;
+	case 2:
+		player->Think = enemy_Bracewheel_think;
+		player->Attacked = enemy_Bracewheel_Attacked;
+		break;
+	case 3:
+		player->Think = enemy_fly_Wheel_think;
+		player->Attacked = enemy_fly_Wheel_Attacked;
+		break;
+	case 4:
+		player->Think = enemy_soar_wheel_think;
+		player->Attacked = enemy_soar_Wheel_Attacked;
+		break;
+	case 5:
+		player->Think = enemy_shock_Wheel_think;
+		player->Attacked = enemy_shock_Wheel_Attacked;
+		break;
+
+	default:
+		player->Attacked = enemy_Attacked;
+		player->Think = NULL;
+		break;
+	}
+
+	if (json) { sj_object_free(json); }
 	return player;
 }

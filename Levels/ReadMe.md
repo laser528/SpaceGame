@@ -1,0 +1,1 @@
+Interactions: 0 None 1 boost_panel, 2 tar_panel;, 3 bounce_panel, 4 Zero_G_panel, 5 G_Switcher_panel,

@@ -59,7 +59,6 @@ int check_attack(Entity* self, float range, int team) {
 int check_collision(Entity* self) {
 	int i;
 	Entity ent;
-	
 	for (i = 0; i < entity_manager.entityCount; i++) {
 		ent = entity_manager.entityList[i];
 		if (ent._refCount < 1) { continue; }
@@ -86,11 +85,11 @@ void Entity_Think() {
 		ent = entity_manager.entityList[i];
 		if (ent._refCount < 1) { continue; }
 		if (ent.Think != NULL) { 
+
 			ent.Think(&entity_manager.entityList[i]);
 		}
 		
 	}
-
 }
 
 void Entity_Update() {
@@ -108,7 +107,6 @@ void Entity_Update() {
 		//gfc_matrix4_from_vectors_q(ent.view, ent.translation, ent.quaternion, ent.scale);
 		//gf3d_model_queue_render(ent.model, ent.view, ent.colorMod);
 	}
-
 }
 
 Entity* Entity_load_from_file(const char* filename) {

@@ -21,6 +21,7 @@
 #include "L_gameTime.h"
 #include "L_Enemy.h"
 #include "L_Structure.h"
+#include "L_Level.h"
 
 #include "gf3d_vgraphics.h"
 #include "gf3d_pipeline.h"
@@ -73,71 +74,73 @@ int main(int argc,char *argv[])
     gf2d_actor_init(1000);
     
 
-    agu = Player_load_from_file("models/dino.model");
-    agu2 = Enemy_Pinwheel_load_from_file("models/pinwheel.json");
-    agu3 = Enemy_Bracewheel_load_from_file("models/pinwheel.json");
-    agu4 = Enemy_Flywheel_load_from_file("models/pinwheel.json");
-    agu5 = Enemy_Soar_Wheel_load_from_file("models/pinwheel.json");
-    agu6 = Enemy_Shockwheel_load_from_file("models/pinwheel.json");
+    level_load_from_file("Levels/Level_World_1.json");
 
-    struc = Structure_Interaction_load_from_file("models/interactable.json", 4, 2, 1);
-    struc1 = Structure_Interaction_load_from_file("models/interactable.json", 4, 2, 2);
-    struc2 = Structure_Interaction_load_from_file("models/interactable.json", 4, 2, 3);
-    struc3 = Structure_Interaction_load_from_file("models/interactable.json", 4, 2, 4);
-    struc4 = Structure_Interaction_load_from_file("models/interactable.json", 4, 2, 5);
+   // agu = Player_load_from_file("models/dino.model");
+   //agu2 = Enemy_Pinwheel_load_from_file("models/pinwheel.json");
+   // agu3 = Enemy_Bracewheel_load_from_file("models/pinwheel.json");
+   // agu4 = Enemy_Flywheel_load_from_file("models/pinwheel.json");
+   // agu5 = Enemy_Soar_Wheel_load_from_file("models/pinwheel.json");
+   // agu6 = Enemy_Shockwheel_load_from_file("models/pinwheel.json");
+
+    //struc = Structure_Interaction_load_from_file("models/interactable.json", 4, 2, 1);
+    //struc1 = Structure_Interaction_load_from_file("models/interactable.json", 4, 2, 2);
+    //struc2 = Structure_Interaction_load_from_file("models/interactable.json", 4, 2, 3);
+    //struc3 = Structure_Interaction_load_from_file("models/interactable.json", 4, 2, 4);
+    //struc4 = Structure_Interaction_load_from_file("models/interactable.json", 4, 2, 5);
   
 
    
-    planet = Structure_load_from_file("models/planet.json", 160, 2);
+    //planet = Structure_load_from_file("models/planet.json", 160, 2);
 
-    planet->translation = gfc_vector3d(1, -250, -24);
-    agu3->translation = gfc_vector3d(1, 1, 3);
-    agu2->translation = gfc_vector3d(1, 1, -3);
-    agu4->translation = gfc_vector3d(1, -160, -3);
-    agu6->translation = gfc_vector3d(1, -160, -30);
+    //planet->translation = gfc_vector3d(1, -250, -24);
+    //agu3->translation = gfc_vector3d(1, 1, 3);
+    //agu2->translation = gfc_vector3d(1, 1, -3);
+    //agu4->translation = gfc_vector3d(1, -160, -3);
+    //agu6->translation = gfc_vector3d(1, -160, -30);
 
-    struc->translation = gfc_vector3d(1, -160, -80);
-    struc1->translation = gfc_vector3d(30, -160, -80);
-    struc2->translation = gfc_vector3d(60, -180, -80);
-    struc3->translation = gfc_vector3d(30, -200, 80);
-    struc4->translation = gfc_vector3d(1, -200, 80);
-
-
+    //struc->translation = gfc_vector3d(1, -160, -80);
+    //struc1->translation = gfc_vector3d(30, -160, -80);
+    //struc2->translation = gfc_vector3d(60, -180, -80);
+    //struc3->translation = gfc_vector3d(30, -200, 80);
+    //struc4->translation = gfc_vector3d(1, -200, 80);
 
 
-    agu->gravityPoint = &planet->translation;
-    agu->gravityEntity = &planet;
-
-    agu2->gravityPoint = &planet->translation;
-    agu2->gravityEntity = &planet;
-
-    agu3->gravityPoint = &planet->translation;
-    agu3->gravityEntity = &planet;
-
-    agu4->gravityPoint = &planet->translation;
-    agu4->gravityEntity = &planet;
-
-    agu5->gravityPoint = &planet->translation;
-    agu5->gravityEntity = &planet;
-
-    agu6->gravityPoint = &planet->translation;
-    agu6->gravityEntity = &planet;
 
 
-    struc->gravityPoint = &planet->translation;
-    struc->gravityEntity = &planet;
+    //agu->gravityPoint = &planet->translation;
+    //agu->gravityEntity = &planet;
 
-    struc1->gravityPoint = &planet->translation;
-    struc1->gravityEntity = &planet;
+    //agu2->gravityPoint = &planet->translation;
+    //agu2->gravityEntity = &planet;
 
-    struc2->gravityPoint = &planet->translation;
-    struc2->gravityEntity = &planet;
+    //agu3->gravityPoint = &planet->translation;
+    //agu3->gravityEntity = &planet;
 
-    struc3->gravityPoint = &planet->translation;
-    struc3->gravityEntity = &planet;
+    //agu4->gravityPoint = &planet->translation;
+    //agu4->gravityEntity = &planet;
 
-    struc4->gravityPoint = &planet->translation;
-    struc4->gravityEntity = &planet;
+    //agu5->gravityPoint = &planet->translation;
+    //agu5->gravityEntity = &planet;
+
+    //agu6->gravityPoint = &planet->translation;
+    //agu6->gravityEntity = &planet;
+
+
+    //struc->gravityPoint = &planet->translation;
+    //struc->gravityEntity = &planet;
+
+    //struc1->gravityPoint = &planet->translation;
+    //struc1->gravityEntity = &planet;
+
+    //struc2->gravityPoint = &planet->translation;
+    //struc2->gravityEntity = &planet;
+
+    //struc3->gravityPoint = &planet->translation;
+    //struc3->gravityEntity = &planet;
+
+    //struc4->gravityPoint = &planet->translation;
+    //struc4->gravityEntity = &planet;
 
 
     

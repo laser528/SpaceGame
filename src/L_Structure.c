@@ -57,6 +57,63 @@ int testGravity(Entity* self, Entity* target) {
 
 }
 
+Entity* Structure_load_from_file_2(const char* filename, float scale, float gravityScale, int interaction, int collision) {
+	Entity* structure = Entity_load_from_file(filename);
+
+	structure->data = gfc_allocate_array(sizeof(StructureData), 1);
+
+
+	StructureData* sData = (structure->data);
+
+	//sData.cameraRotation = gfc_vector3d(0, 0, 0);
+	//sData.speed = 250;
+
+
+	sData->gravityRadius = scale * gravityScale;
+	structure->radius = scale;
+	structure->scale = gfc_vector3d(scale, scale, scale);
+	structure->team = -1;
+	sData->ability = 0;
+	structure->Collision = NULL;
+	structure->team = -1;
+
+	switch (interaction) {
+	case 1:
+		structure->colorMod = GFC_COLOR_BLUE;
+		structure->Think = boost_panel;
+		break;
+	case 2:
+		structure->colorMod = GFC_COLOR_BROWN;
+		structure->Think = tar_panel;
+		break;
+	case 3:
+		structure->colorMod = GFC_COLOR_GREEN;
+		structure->Think = bounce_panel;
+		break;
+	case 4:
+		structure->colorMod = GFC_COLOR_MAGENTA;
+		structure->Think = Zero_G_panel;
+		break;
+	case 5:
+		structure->colorMod = GFC_COLOR_DARKYELLOW;
+		structure->Think = G_Switcher_panel;
+		break;
+
+	default:
+		structure->Think = NULL;
+		break;
+	}
+
+	/*structure->Think = NULL;*/
+	if (collision) {
+
+		structure->Collision = checkEdgeToMesh;
+	}
+	
+
+	return structure;
+}
+
 Entity* Structure_load_from_file(const char* filename, float scale, float gravityScale) {
 	Entity* structure = Entity_load_from_file(filename);
 
@@ -94,6 +151,7 @@ Entity* Structure_Interaction_load_from_file(const char* filename, float scale, 
 	sData->gravityRadius = scale * gravityScale;
 	structure->radius = scale;
 	structure->scale = gfc_vector3d(scale, scale, scale);
+	structure->team = -1;
 	sData->ability = 0;
 
 	switch (interaction) {

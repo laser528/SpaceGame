@@ -24,6 +24,9 @@ typedef struct
 
 int enemy_think(Entity* self);
 
+
+Entity* Enemy_load_from_file(const char* filename);
+
 Entity* Enemy_Pinwheel_load_from_file(const char* filename);
 
 Entity* Enemy_Bracewheel_load_from_file(const char* filename);

@@ -1,0 +1,12 @@
+{
+	"Enemy": {
+		"Model": "models/pinwheel.json",
+		"Health": 1,
+		"Speed": 0.5,
+		"Radius": 7.0,
+		"gravityScale": 2,
+		"Think": 4,
+		"Color": [ 0.2, 1.0, 0.2, 1.0 ],
+		"Collision": 0
+	}
+}
