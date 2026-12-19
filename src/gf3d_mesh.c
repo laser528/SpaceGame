@@ -90,12 +90,12 @@ Mesh* gf3d_mesh_new() {
                 slog("cannot allocated more mem for new mesh");
                 return NULL;
             }
-            slog("Mesh index %i", i);
+           
             mesh_manager.meshCount += 1;
             return &mesh_manager.meshList[i];
         }
     }
-
+    slog("Mesh failed to load");
     return NULL;
     //GFC_TextLine filename;
     //Unit32 _refCount;
@@ -114,7 +114,7 @@ Mesh* gf3d_mesh_load_obj(const char* filename) {
         slog("Mesh load obj failed no file name");
         return NULL; 
     }
-    slog("Attempt mesh");
+
     mesh = gf3d_mesh_get_by_filename(filename);
 
     if (mesh) { 
@@ -241,7 +241,7 @@ Mesh* gf3d_mesh_get_by_filename(const char* filename) {
     for (i = 0; i < mesh_manager.meshCount; i++) {
         if (strlen(mesh_manager.meshList[i].filename) == 0)continue;
         if (gfc_strlcmp(mesh_manager.meshList[i].filename, filename) == 0) {
-            slog("mesh %i, %s : %s", i, filename, mesh_manager.meshList[i].filename);
+            
             return &mesh_manager.meshList[i];
         }
     }

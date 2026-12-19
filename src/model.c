@@ -45,13 +45,13 @@ Model* gf3d_model_new() {
 	int i;
 	for (i = 0; i < model_manager.modelCount; i++) {
 		if (model_manager.modelList[i]._refCount <= 0) {
-			slog("Model index %i", i);
+	
 			model_manager.modelList[i]._refCount += 1;
 			model_manager.modelCount += 1;
 			return &model_manager.modelList[i];	
 		}
 	}
-
+	slog("Model failed to load");
 	return NULL;
 }
 

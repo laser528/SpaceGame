@@ -157,17 +157,16 @@ void Entity_init_system(Uint32 entityCount) {
 
 Entity* Entity_new() {
 	int i;
-	slog("Attempt to make Entity");
+	
 	for (i = 0; i < entity_manager.entityCount; i++) {
 		if (entity_manager.entityList[i]._refCount <= 0) {
-			slog("Entity index %i", i);
 			entity_manager.entityList[i]._refCount += 1;
 
 			
 			return &entity_manager.entityList[i];
 		}
 	}
-
+	slog("Failed to make Entity");
 	return NULL;
 }
 

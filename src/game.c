@@ -46,6 +46,7 @@ int main(int argc,char *argv[])
     //local variables
     Sprite *bg;
     Entity *agu, *agu2, *agu3, *agu4, *agu5, *agu6, *struc, *struc1, * struc2, * struc3, * struc4, *planet;
+    Mix_Music* music;
 
     GFC_Matrix4 mat = { 0 };
     GFC_Matrix4* view = gf3d_vgraphics_get_view_matrix();
@@ -60,7 +61,14 @@ int main(int argc,char *argv[])
     gfc_action_init(1024);
     //gf3d init
     gf3d_vgraphics_init("config/setup.cfg");
-    // gfc_sound_init_config(); AUDIO=
+
+
+    gfc_sound_init_config("config/audio.cfg"); // AUDIO=
+
+  
+    music = gfc_sound_load_music("sound/music/soft-music-soft-music-sound.ogg");
+    Mix_PlayMusic(music, -1);
+
     gf2d_font_init("config/font.cfg");
     gf2d_actor_init(1000);
     

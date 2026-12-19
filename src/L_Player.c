@@ -229,7 +229,7 @@ int player_think(Entity* self) {
 		}
 		gfc_vector4d_rotate_world_by_degrees(&self->quaternion, planetUp, selfData->cameraRotation.x);
 
-		selfData->cameraRotation.x *= 0.25;
+		selfData->cameraRotation.x *= 0.45;
 
 		gfc_matrix4_from_vectors_q(self->view, self->translation, self->quaternion, self->scale);
 		GFC_Vector3D forward = { -self->view[1][0], -self->view[1][1], -self->view[1][2] };
