@@ -246,6 +246,7 @@
     <ClCompile Include="..\src\L_Entity.c" />
     <ClCompile Include="..\src\L_gameTime.c" />
     <ClCompile Include="..\src\L_Level.c" />
+    <ClCompile Include="..\src\L_Menu.c" />
     <ClCompile Include="..\src\L_Player.c" />
     <ClCompile Include="..\src\L_Structure.c" />
     <ClCompile Include="..\src\L_Structure_interactions.c" />
