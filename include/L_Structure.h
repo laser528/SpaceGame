@@ -5,6 +5,9 @@
 #include "L_Entity.h"
 #include "gf3d_mesh.h"
 #include "L_gameTime.h"
+#include "gf2d_font.h"
+#include "gf2d_sprite.h"
+
 
 
 

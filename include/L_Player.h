@@ -12,7 +12,14 @@
 typedef struct
 {
 	int             health;
+	
 	float           speed;
+	float           jumpPower;
+	float           dashPower;
+	float           fallPower;
+	float           crashPower;
+
+
 	
 	int				JumpStartTime;
 	int             jumping;
@@ -21,6 +28,7 @@ typedef struct
 	int             dashing;
 
 	int             groundPound;
+	int             Money;
 
 	GFC_Vector3D    cameraRotation;
 	

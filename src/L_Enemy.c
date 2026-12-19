@@ -501,7 +501,6 @@ Entity* Enemy_load_from_file(const char* filename) {
 	
 	int thinkIter;
 	sj_get_integer_value(sj_object_get_value(Enemy, "Think"), &thinkIter);
-	slog("Think Iter: %i", thinkIter);
 	switch (thinkIter) {
 	case 1:
 		player->Think = enemy_think;

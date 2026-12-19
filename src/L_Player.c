@@ -88,12 +88,12 @@ GFC_Vector3D Player_Gravity(Entity* self) {
 
 	gfc_quaternion_align_up(&self->quaternion, currentUp, up);
 
-	gfc_vector3d_scale(movement, gravity, 1);
+	gfc_vector3d_scale(movement, gravity, 1*selfData->fallPower);
 	gfc_vector3d_add(self->translation, self->translation, movement);
 
 	if (check_collision(self)) {
 		movement = gfc_vector3d(0,0,0);
-		gfc_vector3d_scale(movement, up, self->radius+0.15f);
+		gfc_vector3d_scale(movement, up, self->radius+0.25f);
 		gfc_vector3d_add(movement, self->lastCollisionPoint, movement);
 		self->translation = movement;
 		
@@ -146,7 +146,7 @@ void player_Actions(Entity* self) {
 			check_attack(self, 14.0f, ENEMY_TEAM);
 		}
 
-		gfc_vector3d_scale(movement, up, 1 + 2 * jumpProgress);
+		gfc_vector3d_scale(movement, up, (1 + 2 * jumpProgress) * selfData->jumpPower);
 		gfc_vector3d_add(self->translation, self->translation, movement);
 		if (check_collision(self)) {
 			self->translation = originalTranslation;
@@ -166,7 +166,7 @@ void player_Actions(Entity* self) {
 		dashProgress = (1 - (time - selfData->dashStartTime) * 0.002);
 		
 		
-		gfc_vector3d_scale(movement, forward, 1 + 2 * dashProgress);
+		gfc_vector3d_scale(movement, forward, (1 + 2 * dashProgress) * selfData->dashPower);
 		gfc_vector3d_add(self->translation, self->translation, movement);
 		
 
@@ -193,7 +193,7 @@ void player_Actions(Entity* self) {
 		GFC_Vector3D down = { 0 };
 		gfc_vector3d_negate(down, up);
 
-		gfc_vector3d_scale(movement, down, 3);
+		gfc_vector3d_scale(movement, down, 3*selfData->crashPower);
 		gfc_vector3d_add(self->translation, self->translation, movement);
 		if (check_collision(self)) {
 			self->translation = originalTranslation;
@@ -295,6 +295,15 @@ void loadPlayerSoundEffects() {
 	playerSoundEffects[JUMP_2] = gfc_sound_load("sound/soundEffects/soundza-electric-power-up.wav", 1, 4);
 }
 
+void Player_Free() {
+
+	if (!Player && !Player->data) return;
+	PlayerData* pData = (PlayerData*)Player->data;
+	free(pData);
+	Player->free = NULL;
+	Player = NULL;
+}
+
 Entity* Player_load_from_file(const char* filename) {
 	slog("file: %s", filename);
 	Entity* player = Entity_load_from_file(filename);
@@ -307,10 +316,16 @@ Entity* Player_load_from_file(const char* filename) {
 	}
 
 	pData->cameraRotation = gfc_vector3d(0, 0, 0);
+	
 	pData->speed = 1;
+	pData->jumpPower=1;
+	pData->dashPower=1;
+	pData->fallPower=1;
+	pData->crashPower=1;
 
 	pData->JumpStartTime = 0;
 	pData->jumping = 0;
+	pData->Money = 100;
 
 	player->radius = 7.0f;
 	player->Update = player_update;
@@ -318,6 +333,7 @@ Entity* Player_load_from_file(const char* filename) {
 	player->Collision = NULL;
 	player->Attacked = NULL;
 	player->team = 1;
+	player->free = Player_Free;
 	Player = player;
 	
 

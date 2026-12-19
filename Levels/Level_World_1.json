@@ -16,6 +16,15 @@
 		},
 		{
 			"Model": "models/interactable.json",
+			"scale": 2,
+			"gravityScale": 2,
+			"interaction": 6,
+			"Color": [ 1.0, 1.0, 1.0, 1.0 ],
+			"Position": [ 1, -190, -90 ],
+			"Collision": 0
+		},
+		{
+			"Model": "models/interactable.json",
 			"scale": 4,
 			"gravityScale": 2,
 			"interaction": 1,

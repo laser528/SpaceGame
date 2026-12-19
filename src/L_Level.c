@@ -85,8 +85,9 @@ int level_load_from_file(const char* filename) {
 	Entity* struc;
 	int gravityPont;
 
+	
 	struc = Player_load_from_file(sj_object_get_string(Player, "Model"));
-
+	
 
 	sj_get_integer_value(sj_object_get_value(Player, "GravityPoint"), &gravityPont);
 
@@ -105,4 +106,8 @@ int level_load_from_file(const char* filename) {
 	
 	if (json) { sj_object_free(json); }
 	return 1;
+}
+
+int free_level() {
+
 }

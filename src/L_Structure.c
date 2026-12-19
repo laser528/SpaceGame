@@ -136,6 +136,76 @@ Entity* Structure_load_from_file(const char* filename, float scale, float gravit
 	return structure;
 }
 
+int Option2 = 0;
+Sprite* bg = NULL;
+void RenderShop(Entity* self) {
+	Entity* player = getPlayer();
+	slog("shop");
+	if (!self && !self->data) return;
+	if (!player && !player->data) return;
+
+
+	StructureData* selfData = (StructureData*)self->data;
+	PlayerData* aData = (PlayerData*)player->data;
+
+	
+	if (gfc_vector3d_magnitude_between(self->translation, player->translation) < 200) {
+		if (bg == NULL) {
+			bg = gf2d_sprite_load_image("images/ui/default.png");
+		}
+		
+		gf2d_sprite_draw_image(bg, gfc_vector2d(0, 0));
+		gf2d_font_draw_line_tag("1. Extra Speed 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 250));
+		gf2d_font_draw_line_tag("2. Higher Jumps 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 300));
+		gf2d_font_draw_line_tag("3. Further Dashes 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 350));
+		gf2d_font_draw_line_tag("4. Slow fall 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 400));
+		gf2d_font_draw_line_tag("5. Crash power 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 450));
+		gf2d_font_draw_line_tag("6. Extra Money 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 500));
+
+		if (gfc_input_key_released("1")) {
+			if (aData->Money >= 20) {
+				aData->speed = 2;
+				aData->Money -= 20;
+			}
+			
+		}
+		if (gfc_input_key_released("2")) {
+			if (aData->Money >= 20) {
+				aData->jumpPower = 2;
+				aData->Money -= 20;
+			}
+
+		}
+		if (gfc_input_key_released("3")) {
+			if (aData->Money >= 20) {
+				aData->dashPower = 2;
+				aData->Money -= 20;
+			}
+
+		}
+		if (gfc_input_key_released("4")) {
+			if (aData->Money >= 20) {
+				aData->fallPower = 0.5;
+				aData->Money -= 20;
+			}
+
+		}
+		if (gfc_input_key_released("5")) {
+			if (aData->Money >= 20) {
+				aData->crashPower = 2;
+				aData->Money -= 20;
+			}
+
+		}
+		if (gfc_input_key_released("6")) {
+			if (aData->Money >= 20) {
+				aData->Money += 20;
+			}
+
+		}
+	}
+}
+
 Entity* Structure_Interaction_load_from_file(const char* filename, float scale, float gravityScale, int interaction) {
 	Entity* structure = Entity_load_from_file(filename);
 
@@ -153,7 +223,7 @@ Entity* Structure_Interaction_load_from_file(const char* filename, float scale, 
 	structure->scale = gfc_vector3d(scale, scale, scale);
 	structure->team = -1;
 	sData->ability = 0;
-
+	slog("Inter %i", interaction);
 	switch (interaction) {
 	case 1:
 		structure->colorMod = GFC_COLOR_BLUE;
@@ -175,7 +245,10 @@ Entity* Structure_Interaction_load_from_file(const char* filename, float scale, 
 		structure->colorMod = GFC_COLOR_DARKYELLOW;
 		structure->Think = G_Switcher_panel;
 		break;
-
+	case 6:
+		structure->Think = RenderShop;
+		slog("Renderara");
+		break;
 	default:
 		structure->Think = NULL;
 		break;

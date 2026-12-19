@@ -171,19 +171,28 @@ Entity* Entity_new() {
 void Entity_free(Entity* self) {
 	if (!self)return;
 	
-	
 	if (self->_refCount) {
 		self->_refCount = 0;
 		if (self->free) self->free(self);
-		memset(self, NULL, sizeof(Entity));
+		/*memset(self, NULL, sizeof(Entity));*/
 	}
+}
 
-	
-	
-	
+
+void Entity_full_Free() {
+	int i;
+	Entity ent;
+
+	for (i = 0; i < entity_manager.entityCount; i++) {
+		ent = entity_manager.entityList[i];
+		if (ent._refCount < 1) { continue; }
+		Entity_free(&ent);
+
+	}
 }
 
 void Entity_close() {
 	memset(&entity_manager, 0, sizeof(entity_manager));
 	free(entity_manager.entityList);
+
 }

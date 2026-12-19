@@ -64,6 +64,8 @@ Entity* Entity_load_from_file(const char* filename);
 
 void Entity_free(Entity* self);
 
+void Entity_full_Free();
+
 void Entity_close();
 
 void Entity_Update();
