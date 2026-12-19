@@ -5,8 +5,35 @@
 int menuState = 1;
 int Render = 1;
 int Option = 1; // Start, EnemyCreator, Quit
+int shop = 0;
+
+
+Sprite* bg2 = NULL;
+void showShop() {
+	if (bg2 == NULL) {
+		bg2 = gf2d_sprite_load_image("images/ui/default.png");
+	}
+
+	gf2d_sprite_draw_image(bg2, gfc_vector2d(0, 0));
+	gf2d_font_draw_line_tag("1. Extra Speed 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 250));
+	gf2d_font_draw_line_tag("2. Higher Jumps 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 300));
+	gf2d_font_draw_line_tag("3. Further Dashes 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 350));
+	gf2d_font_draw_line_tag("4. Slow fall 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 400));
+	gf2d_font_draw_line_tag("5. Crash power 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 450));
+	gf2d_font_draw_line_tag("6. Extra Money 20$", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 500));
+}
+
+int setShop(int i) {
+	shop = i;
+}
+
+
 
 int Menu() {
+	if (shop) {
+		showShop();
+	}
+
 	if (menuState == 1) {
 		return renderMenu();
 	} 

@@ -203,9 +203,10 @@ void gf3d_vgraphics_init(const char *config)
 
     gf3d_vgraphics.enable_2d = 1;
    /* gf3d_vgraphics.enable_3d = 1;*/
-    
     gf2d_sprite_manager_init(1024);
     Entity_init_system(1024);
+    
+    
     
     
 

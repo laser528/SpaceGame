@@ -12,5 +12,6 @@
 
 
 int Menu();
-
+int setShop(int i);
+int attemptShop();
 int renderMenu();

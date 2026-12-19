@@ -20,7 +20,7 @@
 			"gravityScale": 2,
 			"interaction": 6,
 			"Color": [ 1.0, 1.0, 1.0, 1.0 ],
-			"Position": [ 1, -190, -90 ],
+			"Position": [ 1, -170, -140 ],
 			"Collision": 0
 		},
 		{
